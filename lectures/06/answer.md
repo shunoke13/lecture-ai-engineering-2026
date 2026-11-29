@@ -4,11 +4,11 @@
 
 <!-- [tool call] の行は、表示された行をそのまま貼り付けてください。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 1 のツールの名前：
-- STEP 2 の [tool call]：
-- STEP 3 の [tool call]：
-- STEP 4 の [tool call]：
-- 気づき・疑問：
+- STEP 1 のツールの名前：glossary_search_glossary
+- STEP 2 の [tool call]：glossary_search_glossary({'query': '3レベル'})
+- STEP 3 の [tool call]：fetch_fetch({'url': 'https://modelcontextprotocol.io/'})
+- STEP 4 の [tool call]：aws_aws___search_documentation({'topics': ['general'], 'search_phrase': 'Amazon S3 バージョニング 概要'}) / aws_aws___search_documentation({'search_phrase': 'What is versioning in Amazon S3', 'topics': ['general']})
+- 気づき・疑問：設定ファイル（mcp_servers.json）にサーバーを書き足すだけでエージェント側のコードを変更せずにツールが増やせる点と、サーバー名＋ツール名のプレフィックスで名前衝突を防げる仕組みが合理的だと感じた。また、STEP 4 では日本語クエリで十分な結果が得られなかった後にモデルが自律的に英語クエリへ言い換えて再検索していた点や、外部サーバー追加でツール説明文が増えることで入力トークン数が大幅に増加する（約700→約11,300 tokens）点も実運用上の重要な気づきだった。
 
 ## 宿題
 
